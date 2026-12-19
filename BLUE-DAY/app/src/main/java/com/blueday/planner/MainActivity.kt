@@ -19,6 +19,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.*
 import androidx.compose.ui.draw.*
 import androidx.compose.ui.graphics.*
+import androidx.compose.ui.geometry.Offset
+import androidx.datastore.preferences.core.edit
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.*
@@ -47,7 +49,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         ReminderManager.channels(this)
         if (Build.VERSION.SDK_INT >= 33) askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
-        setContent { BlueDayTheme { val vm: PlannerViewModel = viewModel(factory = PlannerViewModel.Factory(PlannerDatabase.get(applicationContext), applicationContext)); BlueDayApp(vm) } }
+        setContent { BlueDayTheme { val vm: PlannerViewModel = viewModel(factory = PlannerViewModel.Companion.Factory(PlannerDatabase.get(applicationContext), applicationContext)); BlueDayApp(vm) } }
     }
 }
 
@@ -57,7 +59,7 @@ class PlannerViewModel(private val db: PlannerDatabase, private val app: android
     var tasks by mutableStateOf<List<Task>>(emptyList()); private set
     var monthTasks by mutableStateOf<List<Task>>(emptyList()); private set
     var note by mutableStateOf(""); private set
-    var showEditor by mutableStateOf(false); private set
+    var showEditor by mutableStateOf(false)
     var editing by mutableStateOf<Task?>(null); private set
     var animations by mutableStateOf(true); private set
     private var tasksJob: Job? = null
